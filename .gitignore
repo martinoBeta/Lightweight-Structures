@@ -31,11 +31,9 @@
 *.lock
 *.swp
 
-# ANSYS Graphics, Plots & Temporary Scratch Files
+# ANSYS Plots & Temporary Scratch Files
 *.grph
 *.avi
-*.png
-*.jpg
 *.scr
 *.tmp
 *.bat
