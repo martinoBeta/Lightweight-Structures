@@ -62,7 +62,7 @@ $
 Shear flow B-C:
 
 $
-q_{_BC} = - \frac{S_yt_f}{2I_{xx}} (s_2^2-hs_2) - \frac{S_yt_fh}{2I_{xx}} b 
+q_{_{BC}} = - \frac{S_yt_w}{2I_{xx}} (s_2^2-hs_2) - \frac{S_yt_fh}{2I_{xx}} b 
 $
 
 $
@@ -84,7 +84,7 @@ $
 Shear center on the axis of symmetry y =0
 
 $
-\bar{x}_{sc} = [- \frac{-t_fh^2b^2}{4I_{xx}}, \,0] = [-5,\,0] \,\text{mm}
+\bar{x}_{sc} = [- \frac{t_fh^2b^2}{4I_{xx}}, \,0] = [-5,\,0] \,\text{mm}
 $
 
 

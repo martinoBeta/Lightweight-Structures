@@ -12,7 +12,7 @@ close all
 L=1.0;		% Length [m]
 E=7E+10;	% Youngs modulus [N/m2]
 G=2.6923E+10;	% Shear modulus [N/m2]
-xcg=[0.025,0];  % Center of gravity (cg) postion of the section xy plane [m]
+xcg=[0.0025,0];  % Center of gravity (cg) postion of the section xy plane [m]
 xsc=[-0.005,0]; % Sheer center (sc) position of the section xy plane [m]
 Ixx=32000E-12;  % Moment of inertia about x-axis [m4]
 Iyy=4423.3E-12; % Moment of inertia about y-axis [m4]
