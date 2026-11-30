@@ -1,0 +1,151 @@
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+! Cantilever beam in lab 2
+! by Martino
+! 2026-11-27
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+FINISH
+/CLEAR
+
+/PREP7
+/TITLE, Lab2
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+! Variables
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+h = 50		! Web height, in mm
+b = 25		! Flange width, in mm
+tw = 2.5	! Web thickness, in mm
+tf = 1.5	! Flange thickness, in mm
+L = 1000	! Beam length, in mm
+S = -100	! load, in mm
+number = 3 	! Factor that determines element mesh
+X = 2		! Concentration factor >1 densification towards first point of the line
+Y = 1		! Mesh densification with X
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+! Material properties
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+Ea = 70000	! Elastic modulus for Al, 
+nua = 0.3	! Poisson's ratio
+MP,EX,1,EA	! Gives EX for material 1 the value Ea
+Mp,NUXY,1,nua	! Given NUXY for the material 1 the value nua
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+! Element Type
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+ET,1,93		! Element type one is SHELL181
+R,1,tw		! Web thickness
+R,2,tf		! Flange thickness
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+! Numbering
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+/PNUM, KP, 1	! Point numbering flag, 1 = on, 0 = off
+/PNUM, LINE, 1
+/PNUM, AREA, 1
+/PNUM, NODE, 0
+/PNUM, ELEM, 0
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+! Geometry
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+K,1,b,0,0
+K,2,0,0,0
+K,3,0,h,0
+K,4,b,h,0
+K,11,b,0,L
+K,12,0,0,L
+K,13,0,h,L
+K,14,b,h,L
+
+L,1,2
+L,2,3
+L,3,4
+L,11,12
+L,12,13
+L,13,14
+L,1,11
+L,2,12
+L,3,13
+L,4,14
+
+AL,8,5,9,2
+AL,7,1,8,4
+AL,9,6,10,3
+
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+! Meshing
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+LESIZE,1,,,number	!Element division for line 1
+LESIZE,2,,,2*number
+LESIZE,3,,,number
+LESIZE,4,,,number
+LESIZE,5,,,2*number
+LESIZE,6,,,number
+LESIZE,7,,,X*number,Y
+LESIZE,8,,,X*number,Y
+LESIZE,9,,,X*number,Y
+LESIZE,10,,,X*number,Y
+
+! meshing
+
+TYPE,1		! Active element type is set to 1 (defined as SHELL181)
+REAL,1		! Activates real constatn group 1 (web thickness)
+MAT,1		! ACtivates material 1
+AMESH,1		! Divides the web-surface into elements (surface 1)
+REAL,2		! Activates the real constatn group (flange thickness)
+AMESH,2,3	! Divides the flange surfaces into elements (surface 2 and 3)
+
+EPLO		! Plots the element mesh
+FINISH		! QUits the pre-processor
+
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+! boundary condition
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+
+/SOLUTION           ! Starts the solution part of ANSYS
+NSEL,S,LOC,Z,0      ! Choose all nodes at the beam edge all nodes with z = 0
+D, ALL, ALL         ! Lock all dof's for the chosen nodes
+NSEL,ALL            ! Select all nodes
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+! Loads
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+NSEL,S,LOC,Z,L      ! Select all nodes at the edge of the beam z = L
+NSEL,R,LOC,X,0      ! Select all nodes which has X = 0 from the active node set
+CP,NEXT,UY,ALL      ! Couple these nodes so that they have the same displacement in the y-direction
+
+NSEL,R,LOC,Y,h/2    ! CHose the node in the middle of the web Y=h/2
+F,ALL,FY,S          ! Apply load S in the y direction
+NSEL,ALL            ! Select all nodes
+
+! SOLVING
+SOLVE               ! Solve the defined problem
+FINISH              ! Quit the soltuion part of ANSYS
+
+
+
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+! Post Processor
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+/POST1              ! Starts the post processor
+PLNSOL,S,EQV        ! Plot von mises stress
+
+/VIEW,1,-1,-5,3     ! Changes view
+/ANG,1              ! Enables rotation of the plot
+/AUTO,1             ! Scales the plot to fit the window
+/REPLOT
+    
