@@ -12,35 +12,26 @@ close all
 L=1.0;		% Length [m]
 E=7E+10;	% Youngs modulus [N/m2]
 G=2.6923E+10;	% Shear modulus [N/m2]
-I=2E-9;		% Moment of inertia about x-axis [m4]
-J=1E-9;		% Torsional constant [m4]
-EI=E*I;		% Bending stiffness [Nm2]
+xcg=[0.0025,0];  % Center of gravity (cg) postion of the section xy plane [m]
+xsc=[-0.005,0]; % Sheer center (sc) position of the section xy plane [m]
+Ixx=32000E-12;  % Moment of inertia about x-axis [m4]
+Iyy=4423.3E-12; % Moment of inertia about y-axis [m4]
+J=373.3E-12;	% Torsional constant [m4]
+EI=E*Ixx;       % Bending stiffness [Nm2]
 GJ=G*J;		% Torsional stiffness [Nm2]
-I0=4E-8;	% Polar moment of inertia [m4]
-A=1.2E-4;	% Cross-section area [m2]
+A=160E-6;	% Cross-section area [m2]
 ro=2700;	% Material density [kg/m3]
-J0=I0*ro;	% Mass moment of inertia [kgm]
 
-
-%% TESTING
-L=1.0;		% Length [m]
-E=1;	% Youngs modulus [N/m2]
-G=1;	% Shear modulus [N/m2]
-I=1;		% Moment of inertia about x-axis [m4]
-J=1;		% Torsional constant [m4]
-EI=E*I;		% Bending stiffness [Nm2]
-GJ=G*J;		% Torsional stiffness [Nm2]
-I0=1;	% Polar moment of inertia [m4]
-A=1;	% Cross-section area [m2]
-ro=1;	% Material density [kg/m3]
-J0=I0*ro;	% Mass moment of inertia [kgm]
+Itra=A*norm(xcg-xsc)^2; % Transport of polar moment from cg to sc
+I0=Ixx+Iyy+Itra;        % Polar moment of inertia [m4]
+J0=I0*ro;	        % Mass moment of inertia [kgm]
 
 % Loads and masses
 m=A*ro;	    % mass per unit length of elements [kg/m]
 q=0;        % Distributed load [N/m]
 qt=0;		% Distributed torque [Nm/m]
-S=1;        % Concentrated load at end of beam [N]
-T=0;		% Beam end torque [Nm]
+S=-100;         % Concentrated load at end of beam [N]
+T=-0.5;		% Beam end torque [Nm]
 P=-1.;		% Buckling load [N]
 
 % Element input data

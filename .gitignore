@@ -1,1 +1,89 @@
-.asv
+
+# ANSYS Database & Backup Files
+*.db
+*.dbb
+*.ldhi
+
+# ANSYS Results & Solution Files
+*.rst
+*.rth
+*.rmg
+*.rfl
+*.rdsp
+*.mode
+*.full
+*.emat
+*.esav
+*.osav
+*.sub
+*.cms
+*.mntr
+*.gst
+*.nlh
+*.nr*
+
+# ANSYS Logs, Errors & Output Listings
+*.err
+*.log
+*.out
+*.stat
+*.page
+*.lock
+*.swp
+
+# ANSYS Plots & Temporary Scratch Files
+*.grph
+*.avi
+*.scr
+*.tmp
+*.bat
+*.sh
+*.eig
+*.BCS
+*.dsp
+*.pcs
+*.PVTS
+
+# ANSYS Distributed / Parallel Processing Files (jobname0, jobname1, etc.)
+*[0-9].db
+*[0-9].rst
+*[0-9].rth
+*[0-9].err
+*[0-9].out
+*[0-9].log
+*[0-9].esav
+*[0-9].full
+
+# ANSYS Workbench & Mechanical Directories (if applicable)
+*_files/
+*.wbpj
+*.wbpz
+
+# Editor Autosaves & Backups
+*.asv
+*.m~
+*.autosave
+*.bak
+*.slx.r*
+*.mdl.r*
+*.slx.original
+*.mdl.original
+
+# Compiled Binaries & Obfuscated Code
+*.mex*
+*.p
+
+# Simulink & Code Generation Build Artifacts
+slprj/
+sfprj/
+codegen/
+*.slxc
+
+# Packaged Apps, Toolboxes & Deployables
+*.mlappinstall
+*.mltbx
+*.ctf
+
+# MATLAB Drive & Session Files
+.MATLABDriveTag
+octave-workspace

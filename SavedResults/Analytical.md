@@ -1,0 +1,114 @@
+# Analytical Solutions
+
+## Section Properties
+C section with the values reported in [Starting Values](../StartingValues.m)
+
+Total Area:
+
+$
+A_{\text{tot}} = 2t_f b + t_w h = 160\,\text{mm}^2
+$
+
+Center of gravity postion (x,y):
+
+$
+\bar{x}_{\text{cg}} = \left[ \frac{b^2 t_f}{2t_f b + t_w h},\, 0 \right] = [2.5,\, 0]\,\text{mm}
+$
+
+Moment of intertia along the x axis (thin wall semplification):
+
+$
+I_{xx} = 2 (t_f b (\frac{h}{2})^2) + \frac{t_wh^3}{12} = 32000\, \text{mm}^4
+$
+
+Moment of intertia along the y axis (no thin wall semplification
+
+$
+I_{yy} = 2 (\frac{t_fb^3}{12} + t_fb(\frac{b}{2}-x_{cg})^2)  + \frac{ht_w^3}{12} = 4423.3\,\text{mm}^4
+$
+
+Product of inertia due to symmetry:
+
+$
+I_{xy} = 0
+$
+
+Torsional Constant
+
+$
+J = \frac{1}{3}(2bt_f^3 + ht_w^3) = 373.3\,\text{mm}^4
+$
+
+
+
+## Shear Flow
+    
+![SheerFlow](../Images/sheerFlow.png)
+
+Shear flow A-B:
+
+$
+q_{_{AB}} = - \frac{S_yt_fh}{2I_{xx}} s_1
+$
+
+$
+q_{_A} = 0 \,\frac{\text{N}}{\text{mm}} 
+$
+
+$
+q_{_B} = - \frac{S_yt_fh}{2I_{xx}} b = 1.25 \,\frac{\text{N}}{\text{mm}} 
+$
+
+Shear flow B-C:
+
+$
+q_{_{BC}} = - \frac{S_yt_w}{2I_{xx}} (s_2^2-hs_2) - \frac{S_yt_fh}{2I_{xx}} b 
+$
+
+$
+q_{_C} = q_{_B} = - \frac{S_yt_fh}{2I_{xx}} b = 1.25 \,\frac{\text{N}}{\text{mm}} 
+$
+
+Shear flow C-D:
+
+$
+q_{_{AB}} =  \frac{S_yt_fh}{2I_{xx}} s_3 - \frac{S_yt_fh}{2I_{xx}} b
+$
+
+$
+q_{_{C}} = 0\,\frac{\text{N}}{\text{mm}} 
+$
+
+## Shear Center
+
+Shear center on the axis of symmetry y =0
+
+$
+\bar{x}_{sc} = [- \frac{t_fh^2b^2}{4I_{xx}}, \,0] = [-5,\,0] \,\text{mm}
+$
+
+
+## Deformations
+
+Out-of-plane transverse displacement
+
+$
+u'' = 0 \\
+u' \, = 0 \\
+u  \,\,= 0
+$
+
+Transverse displacement
+
+$
+v'' = -\frac{S_y(L-z)}{EI_{xx}}\\
+v'\,=-\frac{S_y(Lz-\frac{z^2}{2})}{EI_{xx}}\\
+v\,\, = -\frac{S_y(Lz^2-\frac{z^3}{3})}{2EI_{xx}} = -0.0149 \, \text{mm}\\
+$
+
+Twist
+
+$
+\varphi' = \frac{S_yx_{sc}}{GJ}\\
+\varphi = \frac{S_yx_{sc}}{GJ}z = -0.0497 
+$
