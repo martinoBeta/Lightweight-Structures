@@ -110,5 +110,5 @@ Twist
 
 $
 \varphi' = \frac{S_yx_{sc}}{GJ}\\
-\varphi = \frac{S_yx_{sc}}{GJ}z = -0.0497 
+\varphi = \frac{S_yx_{sc}}{GJ}z = -0.0497 \,\text{rad}
 $

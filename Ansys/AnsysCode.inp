@@ -4,68 +4,76 @@
 ! 2026-11-27
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-FINISH
-/CLEAR
+FINISH      ! Finishes the current job
+/CLEAR      ! Clears the memory in Ansys
 
-/PREP7
-/TITLE, Lab2
-
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-! Variables
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-
-h = 50		! Web height, in mm
-b = 25		! Flange width, in mm
-tw = 2.5	! Web thickness, in mm
-tf = 1.5	! Flange thickness, in mm
-L = 1000	! Beam length, in mm
-S = -100	! load, in mm
-number = 3 	! Factor that determines element mesh
-X = 2		! Concentration factor >1 densification towards first point of the line
-Y = 1		! Mesh densification with X
+/PREP7      !Entering pre-processor
+/TITLE,Lab2
 
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-! Material properties
+! Parameters
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-Ea = 70000	! Elastic modulus for Al, 
-nua = 0.3	! Poisson's ratio
-MP,EX,1,EA	! Gives EX for material 1 the value Ea
-Mp,NUXY,1,nua	! Given NUXY for the material 1 the value nua
+h=40        !Web height, mm
+b=20        !Flange width, mm
+tw=3        !Web thickness, mm
+tf=1        !Flange thickness, mm
+L=1000      !Beam length, mm
+S=-100      !Load, N
+number=2    !Number used in meshing
+X=3         !Concentration factor (x)
+Y=1         !Concentration factor (y)
+
 
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-! Element Type
+! Material parameters and definitions
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-ET,1,93		! Element type one is SHELL181
-R,1,tw		! Web thickness
-R,2,tf		! Flange thickness
+
+Ea=70000        !Young's modulus for aluminium
+nua=0.3         !Poisson's ratio
+MP,EX,1,Ea      !Assigning Ea to EX of material no 1
+MP,NUXY,1,nua   !Assigning nua to NUXY of material no 1
+
 
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-! Numbering
+! Element type
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-/PNUM, KP, 1	! Point numbering flag, 1 = on, 0 = off
-/PNUM, LINE, 1
-/PNUM, AREA, 1
-/PNUM, NODE, 0
-/PNUM, ELEM, 0
+
+ET,1,93     !Shell181 shell element
+R,1,tw      !Web thickness
+R,2,tf      !Flange thickness
+
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+! Some numbering
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+
+/PNUM,KP,1      !Keypoint numbering toggle 1=on 2=off
+/PNUM,LINE,1    !Line numbering toggle
+/PNUM,AREA,1    !Area numbering toggle
+/PNUM,NODE,0    !Node numbering toggle
+/PNUM,ELEM,0    !Element numbering toggle
+
 
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 ! Geometry
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-K,1,b,0,0
+
+K,1,b,0,0   !Keypoint number 1 at (x,y,z)=(b,0,0)
 K,2,0,0,0
 K,3,0,h,0
 K,4,b,h,0
-K,11,b,0,L
-K,12,0,0,L
+K,11,b,0,L  ! L on this line refers to the defined variable
+K,12,0,0,L  ! ”L” the length of the beam.
 K,13,0,h,L
 K,14,b,h,L
 
-L,1,2
-L,2,3
+L,1,2       !Line between keypoint 1 and 2. L signals here the
+L,2,3       !command ”Line”.
 L,3,4
 L,11,12
 L,12,13
@@ -75,7 +83,7 @@ L,2,12
 L,3,13
 L,4,14
 
-AL,8,5,9,2
+AL,8,5,9,2  !Area surrounded by line 8, 5, 9 and 2
 AL,7,1,8,4
 AL,9,6,10,3
 
@@ -84,7 +92,7 @@ AL,9,6,10,3
 ! Meshing
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-LESIZE,1,,,number	!Element division for line 1
+LESIZE,1,,,number       !Element division on line 1
 LESIZE,2,,,2*number
 LESIZE,3,,,number
 LESIZE,4,,,number
@@ -95,57 +103,67 @@ LESIZE,8,,,X*number,Y
 LESIZE,9,,,X*number,Y
 LESIZE,10,,,X*number,Y
 
+
 ! meshing
 
-TYPE,1		! Active element type is set to 1 (defined as SHELL181)
-REAL,1		! Activates real constatn group 1 (web thickness)
-MAT,1		! ACtivates material 1
-AMESH,1		! Divides the web-surface into elements (surface 1)
-REAL,2		! Activates the real constatn group (flange thickness)
-AMESH,2,3	! Divides the flange surfaces into elements (surface 2 and 3)
+TYPE,1      !Selecting element type
+REAL,1      !Selecting web thickness
+MAT,1       !Selecting material
+AMESH,1     !Meshing flanges
 
-EPLO		! Plots the element mesh
-FINISH		! QUits the pre-processor
-
-
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-! boundary condition
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+REAL,2      !Selecting flange thickness
+AMESH,2,3   !Meshing web
+EPLO        !Plotting elements
 
 
-/SOLUTION           ! Starts the solution part of ANSYS
-NSEL,S,LOC,Z,0      ! Choose all nodes at the beam edge all nodes with z = 0
-D, ALL, ALL         ! Lock all dof's for the chosen nodes
-NSEL,ALL            ! Select all nodes
 
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-! Loads
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-
-NSEL,S,LOC,Z,L      ! Select all nodes at the edge of the beam z = L
-NSEL,R,LOC,X,0      ! Select all nodes which has X = 0 from the active node set
-CP,NEXT,UY,ALL      ! Couple these nodes so that they have the same displacement in the y-direction
-
-NSEL,R,LOC,Y,h/2    ! CHose the node in the middle of the web Y=h/2
-F,ALL,FY,S          ! Apply load S in the y direction
-NSEL,ALL            ! Select all nodes
-
-! SOLVING
-SOLVE               ! Solve the defined problem
-FINISH              ! Quit the soltuion part of ANSYS
-
-
+FINISH      !Finishing pre-processor
 
 
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-! Post Processor
+! Solution
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-/POST1              ! Starts the post processor
-PLNSOL,S,EQV        ! Plot von mises stress
 
-/VIEW,1,-1,-5,3     ! Changes view
-/ANG,1              ! Enables rotation of the plot
-/AUTO,1             ! Scales the plot to fit the window
+/SOLUTION   !Starting solution mode
+
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+! Boundary conditions
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+
+NSEL,S,LOC,Z,0  !Selecting nodes at beam end
+D,ALL,ALL       !Clamped beam end
+NSEL,ALL        !Reselecting all nodes
+
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+! Load
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+
+NSEL,S,LOC,Z,L
+NSEL,R,LOC,X,0
+CP,NEXT,UY,ALL
+NSEL,R,LOC,Y,h/2
+
+F,ALL,FY,S
+NSEL,ALL
+
+SOLVE       !Solving the problem
+FINISH      !Finishing solution mode
+
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+! Post-processing
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+
+/POST1              !Entering postprocessor
+SET, LAST
+PLNSOL,S,EQV        !Plotting von Mises stress
+/VIEW,1,-1,-0.5,3   !Changes the view point
+/ANG,1
+/AUTO,1
 /REPLOT
-    
