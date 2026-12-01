@@ -10,6 +10,7 @@ FINISH      ! Finishes the current job
 /PREP7      !Entering pre-processor
 /TITLE,Lab2
 
+
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 ! Parameters
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -20,9 +21,9 @@ tw=3        !Web thickness, mm
 tf=1        !Flange thickness, mm
 L=1000      !Beam length, mm
 S=-100      !Load, N
-number=2    !Number used in meshing
-X=3         !Concentration factor (x)
-Y=1         !Concentration factor (y)
+number=4    !Number used in meshing
+X=10        !Concentration factor (x)
+Y=2         !Concentration factor (y)
 
 
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!

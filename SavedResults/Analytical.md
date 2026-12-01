@@ -103,12 +103,12 @@ Transverse displacement
 $
 v'' = -\frac{S_y(L-z)}{EI_{xx}}\\
 v'\,=-\frac{S_y(Lz-\frac{z^2}{2})}{EI_{xx}}\\
-v\,\, = -\frac{S_y(Lz^2-\frac{z^3}{3})}{2EI_{xx}} = -0.0149 \, \text{mm}\\
+v\,\, = -\frac{S_y(Lz^2-\frac{z^3}{3})}{2EI_{xx}} =-14.88 \, \text{mm}\\
 $
 
 Twist
 
 $
-\varphi' = \frac{S_yx_{sc}}{GJ}\\
-\varphi = \frac{S_yx_{sc}}{GJ}z = -0.0497 \,\text{rad}
+\varphi' = \frac{S_ye}{GJ}\\
+\varphi = \frac{S_ye}{GJ}z = -0.0497 \,\text{rad}
 $
