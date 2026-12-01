@@ -73,7 +73,7 @@ function [defl,teta,fi,umax,tetamax,fimax]=bending(Ks,Qs,K,Q,nnode,node_z)
     disp(defl(end))
     % Present reaction forces
     R=K*W_tot -Q;
-    disp("Reaction forces:")
+    disp("Reaction forces (w,teta,fi):")
     disp(R(1:3))
     % Create result vector containing deflections, rotations and twist
 end
