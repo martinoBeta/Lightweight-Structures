@@ -114,15 +114,50 @@ $
 $
 
 ## Stresses
-Normal Stress:  
+**Normal Stress:**  
 z = 0, h=h/2  
 $
 \sigma_z = \frac{S_y(L-z)}{I_{xx}}y = 62.50\, \text{MPa}
-$
- 
+$  
+
 z = L/2, h=h/2  
 $
 \sigma_z = \frac{S_y(L-z)}{I_{xx}}y = 31.25\, \text{MPa}
+$  
+Distribution:  
+| | |
+| :---: | :---: |
+| ![warping](../Images/NormalStressZero.png) | ![warping](../Images/NormalStressMid.png) |  
+
+**Shear Stress xz**  
+Maximum:  
+$
+\tau_{max} = \frac{tSe}{J}
+$  
+$
+\tau_{max,w} = 4.02 \,\text{MPa}
+$  
+$
+\tau_{max,f} = 1.34 \,\text{MPa}
 $
 
-Shear Stress xz
+Distribution
+$
+\tau = \frac{q}{t}
+$  
+
+A-B  
+$
+\tau = -\frac{S_yhs}{2I_{xx}}
+$
+
+B-C  
+$
+\tau =  \frac{S_y(-hs_2+s_2^2)}{2I_{xx}} -\frac{S_yht_sb}{2I_{xx}t_w}
+$  
+
+C-D
+$
+\tau = -\frac{S_yhs_3}{2I_{xx}} - -\frac{S_yhs_3}{2I_{xx}}
+$
+
