@@ -33,7 +33,9 @@ function [defl,teta,fi,umax,tetamax,fimax]=bending(Ks,Qs,K,Q,nnode,node_z)
         teta(z)=W_tot(z*3-1);
         fi(z)=W_tot(z*3);
     end
-
+    U = 0.5 * W' * Ks * W;
+    disp("U:")
+    disp(U)
     [~,n]=max(abs(defl));
     umax=defl(n);
 
@@ -46,7 +48,8 @@ function [defl,teta,fi,umax,tetamax,fimax]=bending(Ks,Qs,K,Q,nnode,node_z)
     uNorm = norm(defl);
     tetaNorm = norm(teta);
     fiNorm = norm(fi);
-
+    
+  
 
     % Normalise deflections, rotations and twist and plot results
     defl_norm=defl./uNorm;

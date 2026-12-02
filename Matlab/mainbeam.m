@@ -35,7 +35,7 @@ T=-0.5;		% Beam end torque [Nm]
 P=-1.;		% Buckling load [N]
 
 % Element input data
-nelem=5;		% number of elements
+nelem=20;		% number of elements
 le=L/nelem;		% length of elements for even distribution
 ndof=3*(nelem+1);	% number of degrees of freedom
 nnode=nelem+1;		% number of nodes
@@ -60,6 +60,10 @@ Ksigmas=Ksigma(4:ndof,4:ndof);
 % Solve beam bending and torsion equation and present results
 
 [defl,teta,fi,wmax,tmax,fimax]=bending(Ks,Qs,K,Q,nnode,node_z);
+
+%solve for strain within elements
+eta_node=S*L*(node_z)/E*Ixx;
+Sigma_nodes=S*L*(node_z)/Ixx;
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Solve beam buckling equation and plot results
