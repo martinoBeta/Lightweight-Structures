@@ -112,3 +112,17 @@ $
 \varphi' = \frac{S_ye}{GJ}\\
 \varphi = \frac{S_ye}{GJ}z = -0.0497 \,\text{rad}
 $
+
+## Stresses
+Normal Stress:  
+z = 0, h=h/2  
+$
+\sigma_z = \frac{S_y(L-z)}{I_{xx}}y = 62.50\, \text{MPa}
+$
+ 
+z = L/2, h=h/2  
+$
+\sigma_z = \frac{S_y(L-z)}{I_{xx}}y = 31.25\, \text{MPa}
+$
+
+Shear Stress xz
