@@ -7,31 +7,19 @@ number = 2
 ## Deformation
 Deformation at (0,h/2,L) ansys coordinates system or (0,0,L) in our defined system:
 
-$
-u = 0.91 \cdot 10^{-6}\,\text{mm}
-$ 
+$u = 0.91 \cdot 10^{-6}\,\text{mm}$ 
 
-$
-v = -15.14 \,\text{mm}
-$
+$v = -15.14 \,\text{mm}$
 
-$
-\varphi = -0.0470 \,\text{rad}
-$
+$\varphi = -0.0470 \,\text{rad}$
 
 Max deformation at z = L:
 
-$
-u = 0.94\,\text{mm}
-$ 
+$u = 0.94\,\text{mm}$ 
 
-$
-v = -16.07 \,\text{mm}
-$
+$v = -16.07 \,\text{mm}$
 
-$
-\varphi = -0.0471 \,\text{rad}
-$
+$\varphi = -0.0471 \,\text{rad}$
  
 ## Strain Energy
 Strain energy (Strain enrg SENE) $= 756.97 \,\text{Nmm}$
@@ -68,7 +56,7 @@ Strain energy (Strain enrg SENE) $= 756.97 \,\text{Nmm}$
 ![NormalAndShearStressAnsys](../Figures/AnsysNormalAndShearStressGraphZero.png)
 
 ## Warping
-Maximum warping (z) $ = 0.45 \,\text{mm}$
+Maximum warping (z) $= 0.45 \,\text{mm}$
 
 | | |
 | :---: | :---: |

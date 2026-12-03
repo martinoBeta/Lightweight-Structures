@@ -5,39 +5,27 @@ C section with the values reported in [Starting Values](../StartingValues.m)
 
 Total Area:
 
-$
-A_{\text{tot}} = 2t_f b + t_w h = 160\,\text{mm}^2
-$
+$A_{\text{tot}} = 2t_f b + t_w h = 160\,\text{mm}^2$
 
 Center of gravity postion (x,y):
 
-$
-\bar{x}_{\text{cg}} = \left[ \frac{b^2 t_f}{2t_f b + t_w h},\, 0 \right] = [2.5,\, 0]\,\text{mm}
-$
+$\bar{x}_{\text{cg}} = \left[ \frac{b^2 t_f}{2t_f b + t_w h},\, 0 \right] = [2.5,\, 0]\,\text{mm}$
 
 Moment of intertia along the x axis (thin wall semplification):
 
-$
-I_{xx} = 2 (t_f b (\frac{h}{2})^2) + \frac{t_wh^3}{12} = 32000\, \text{mm}^4
-$
+$I_{xx} = 2 (t_f b (\frac{h}{2})^2) + \frac{t_wh^3}{12} = 32000\, \text{mm}^4$
 
 Moment of intertia along the y axis (no thin wall semplification
 
-$
-I_{yy} = 2 (\frac{t_fb^3}{12} + t_fb(\frac{b}{2}-x_{cg})^2)  + \frac{ht_w^3}{12} = 4423.3\,\text{mm}^4
-$
+$I_{yy} = 2 (\frac{t_fb^3}{12} + t_fb(\frac{b}{2}-x_{cg})^2)  + \frac{ht_w^3}{12} = 4423.3\,\text{mm}^4$
 
 Product of inertia due to symmetry:
 
-$
-I_{xy} = 0
-$
+$I_{xy} = 0$
 
 Torsional Constant
 
-$
-J = \frac{1}{3}(2bt_f^3 + ht_w^3) = 373.3\,\text{mm}^4
-$
+$J = \frac{1}{3}(2bt_f^3 + ht_w^3) = 373.3 \,\text{mm}^4$
 
 
 
@@ -47,83 +35,57 @@ $
 
 Shear flow A-B:
 
-$
-q_{_{AB}} = - \frac{S_yt_fh}{2I_{xx}} s_1
-$
+$q_{_{AB}} = - \frac{S_yt_fh}{2I_{xx}} s_1$
 
-$
-q_{_A} = 0 \,\frac{\text{N}}{\text{mm}} 
-$
+$q_{_A} = 0 \,\frac{\text{N}}{\text{mm}}$
 
-$
-q_{_B} = - \frac{S_yt_fh}{2I_{xx}} b = 1.25 \,\frac{\text{N}}{\text{mm}} 
-$
+$q_{_B} = - \frac{S_yt_fh}{2I_{xx}} b = 1.25 \,\frac{\text{N}}{\text{mm}}$
 
 Shear flow B-C:
 
-$
-q_{_{BC}} = - \frac{S_yt_w}{2I_{xx}} (hs_2-s_2^2) - \frac{S_yt_fh}{2I_{xx}} b 
-$
+$q_{_{BC}} = - \frac{S_yt_w}{2I_{xx}} (hs_2-s_2^2) - \frac{S_yt_fh}{2I_{xx}} b$
 
-$
-q_{_C} = q_{_B} = - \frac{S_yt_fh}{2I_{xx}} b = 1.25 \,\frac{\text{N}}{\text{mm}} 
-$
+$q_{_C} = q_{_B} = - \frac{S_yt_fh}{2I_{xx}} b = 1.25 \,\frac{\text{N}}{\text{mm}}$
 
 Shear flow C-D:
 
-$
-q_{_{AB}} =  \frac{S_yt_fh}{2I_{xx}} s_3 - \frac{S_yt_fh}{2I_{xx}} b
-$
+$q_{_{AB}} =  \frac{S_yt_fh}{2I_{xx}} s_3 - \frac{S_yt_fh}{2I_{xx}} b$
 
-$
-q_{_{C}} = 0\,\frac{\text{N}}{\text{mm}} 
-$
+$q_{_{C}} = 0\,\frac{\text{N}}{\text{mm}}$
 
 ## Shear Center
 
 Shear center on the axis of symmetry y =0
 
-$
-\bar{x}_{sc} = [- \frac{t_fh^2b^2}{4I_{xx}}, \,0] = [-5,\,0] \,\text{mm}
-$
+$\bar{x}_{sc} = [- \frac{t_fh^2b^2}{4I_{xx}}, \,0] = [-5,\,0] \,\text{mm}$
 
 
 ## Deformations
 
 Out-of-plane transverse displacement
 
-$
-u'' = 0 \\
+$u'' = 0 \\
 u' \, = 0 \\
-u  \,\,= 0
-$
+u  \,\,= 0$
 
 Transverse displacement
 
-$
-v'' = -\frac{S_y(L-z)}{EI_{xx}}\\
+$v'' = -\frac{S_y(L-z)}{EI_{xx}}\\
 v'\,=-\frac{S_y(Lz-\frac{z^2}{2})}{EI_{xx}}\\
-v\,\, = -\frac{S_y(Lz^2-\frac{z^3}{3})}{2EI_{xx}} =-14.88 \, \text{mm}\\
-$
+v\,\, = -\frac{S_y(Lz^2-\frac{z^3}{3})}{2EI_{xx}} =-14.88 \, \text{mm}$  
 
 Twist
 
-$
-\varphi' = \frac{S_ye}{GJ}\\
-\varphi = \frac{S_ye}{GJ}z = -0.0497 \,\text{rad}
-$
+$\varphi' = \frac{S_ye}{GJ}\\
+\varphi = \frac{S_ye}{GJ}z = -0.0497 \,\text{rad}$
 
 ## Stresses
 **Normal Stress:**  
 z = 0, h=h/2  
-$
-\sigma_z = \frac{S_y(L-z)}{I_{xx}}y = 62.50\, \text{MPa}
-$  
+$\sigma_z = \frac{S_y(L-z)}{I_{xx}}y = 62.50\, \text{MPa}$  
 
 z = L/2, h=h/2  
-$
-\sigma_z = \frac{S_y(L-z)}{I_{xx}}y = 31.25\, \text{MPa}
-$  
+$\sigma_z = \frac{S_y(L-z)}{I_{xx}}y = 31.25\, \text{MPa}$  
 Distribution:  
 | | |
 | :---: | :---: |
@@ -131,35 +93,21 @@ Distribution:
 
 **Shear Stress xz**  
 Maximum:  
-$
-\tau_{max} = \frac{tSe}{J}
-$  
-$
-\tau_{max,w} = 4.02 \,\text{MPa}
-$  
-$
-\tau_{max,f} = 1.34 \,\text{MPa}
-$
+$\tau_{max} = \frac{tSe}{J}$  
+$\tau_{max,w} = 4.02 \,\text{MPa}$  
+$\tau_{max,f} = 1.34 \,\text{MPa}$
 
 Distribution
-$
-\tau = \frac{q}{t}
-$  
+$\tau = \frac{q}{t}$  
 
 A-B  
-$
-\tau = -\frac{S_yhs}{2I_{xx}}
-$
+$\tau = -\frac{S_yhs}{2I_{xx}}$
 
 B-C  
-$
-\tau =  -\frac{S_y(hs_2-s_2^2)}{2I_{xx}} -\frac{S_yht_sb}{2I_{xx}t_w}
-$  
+$\tau =  -\frac{S_y(hs_2-s_2^2)}{2I_{xx}} -\frac{S_yht_sb}{2I_{xx}t_w}$  
 
 C-D  
-$
-\tau = -\frac{S_yhs_3}{2I_{xx}} - -\frac{S_yhs_3}{2I_{xx}}
-$
+$\tau = -\frac{S_yhs_3}{2I_{xx}} - -\frac{S_yhs_3}{2I_{xx}}$
 
 ![ShearStressDistribution](../Images/ShearStressDistribution.png)
 

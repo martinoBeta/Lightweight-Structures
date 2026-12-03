@@ -9,17 +9,11 @@ Loads:\
 ## Deformation
 Deformation at  z = L:
 
-$
-u =\text{N/A}
-$ 
+$u =\text{N/A}$ 
 
-$
-v = -14.88 \,\text{mm}
-$
+$v = -14.88 \,\text{mm}$
 
-$
-\varphi = -0.0497 \,\text{rad}
-$
+$\varphi = -0.0497 \,\text{rad}$
 
 
 ## Strain Energy
