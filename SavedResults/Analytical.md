@@ -62,7 +62,7 @@ $
 Shear flow B-C:
 
 $
-q_{_{BC}} = - \frac{S_yt_w}{2I_{xx}} (s_2^2-hs_2) - \frac{S_yt_fh}{2I_{xx}} b 
+q_{_{BC}} = - \frac{S_yt_w}{2I_{xx}} (hs_2-s_2^2) - \frac{S_yt_fh}{2I_{xx}} b 
 $
 
 $
@@ -153,7 +153,7 @@ $
 
 B-C  
 $
-\tau =  \frac{S_y(-hs_2+s_2^2)}{2I_{xx}} -\frac{S_yht_sb}{2I_{xx}t_w}
+\tau =  -\frac{S_y(hs_2-s_2^2)}{2I_{xx}} -\frac{S_yht_sb}{2I_{xx}t_w}
 $  
 
 C-D  
@@ -163,36 +163,41 @@ $
 
 ![ShearStressDistribution](../Images/ShearStressDistribution.png)
 
+## 8. Warping
+From the formula:  
+$w_s = -2A_R\frac{S_ye}{GJ}$  
+Swept areas from the zero warping at symmetry line (0,0).  
+$A_{R0B} = \frac{es_2}{2} = 50\,\text{mm}^2$  
+$A_{RBA} = A_{R0B}-\frac{hs_2}{4} = -150\,\text{mm}^2$
+
+Warping Componets in A and B:  
+$w_B = -4.98\cdot10^{-3}\,\text{mm}$  
+$w_A = 0.0150\,\text{mm}$
 
 
 
+## 10. Comparative results:
+ **Matlab**: Accurate results regarding bending and twisting. Is limited in functionality since it is an "ad-hoc" solution for a c section beam - works by calculating a replacement twist moment by distance from force vector to shear centre - would not work if force in x direction is added. 
 
-10:
- Comparative results:
- Matlab: Accurate results regarding bending and twisting. Is limited in functionality since it is an "ad-hoc" solution for a c section beam - works by calculating a replacement twist moment by distance from force vector to shear centre - would not work if force in x direction is added. 
+ **ANSYS**: Accurate results if precation is used when meshing - otherwise the boundary condition create unreasonable result. A more general and usable solution as long as you are careful when interpreting the result.
 
- ANSYS: Accurate results if precation is used when meshing - otherwise the boundary condition create unreasonable result. A more general and usable solution as long as you are careful when interpreting the result.
+ **Analytical**: The slowest solution and can be work intensive, but generally most correct. Easy to use as long as the right formula is used and the shape is simple and able to be approximated for a general universal solution (beam or the like). 
 
- Analytical:
- The slowest solution and can be work intensive, but generally most correct. Easy to use as long as the right formula is used and the shape is simple and able to be approximated for a general universal solution (beam or the like). 
+## 11. Buckling load:
+**Euler**:  
+One end fixed, one end free $l_e/L=2:\\ P_{cr}=\pi^2EI/(Ll_e/L)^2 = 5530 \,\text{N}$
 
-11:
-Buckling load:
-Euler:
-One end fixed, one end free - l_e/l=2 =>
-P_cr=pi^2EI/(L*l_e/L)^2=
-pi^2*70,000*32000E-12/(1*2)^2=5.526978464610041e+03
+**Combined buckling**:  
+One axis of symmetry, y_s=0 gives reduced form of combined buckling.  
+warping constant:  
+$\Gamma_R=\frac{e^2h^3t_w}{12}+h^2b(\frac{e^2}{2}-\frac{eb}{2}+\frac{b^2}{6})=1333333 \,\text{mm}^6$
 
-Combined buckling:
-One axis of symmetry, y_s=0 gives reduced form of combined buckling.
-P_cr(xx)=pi^2*E*i_xx/(L*l_eff/L)^2
-P_cr(yy)=pi^2*E*i_yy/(L*l_eff/L)^2
-P_cr(theta)=A/I_0(GJ+pi^2ET/(L*l_eff/L)^2) =>
-P_cr(xx)=5.526978464610041e+03
-P_cr(yy)=7.484392431467090e+02
+Critical loads:  
+$P_{cr(xx)}=\frac{\pi^2Ei_{xx}}{(Ll_e/L)^2} = 5530 \,\text{N}$   
+$P_{cr(yy)}=\frac{\pi^2Ei_{yy}}{(Ll_e/L)^2} = 7480 \,\text{N}$   
+$P_{cr(theta)}=\frac{A}{I_0}(GJ+\frac{\pi^2E\Gamma_R}{(Ll_e/L)^2}) = 3630\,\text{N}$  
 
-Pcr_theta=3.628464166372893e+04
-
+ 
 for det(P-Pcr(xx),-pxs;
--Px_s, I0-(P-Pcr(theta))/A) = 0 =>
-P=5.442245801564230e+03
+-Px_s, I0-(P-Pcr(theta))/A) = 0 =>  
+$P_{cr} = 5440 \,\text{N}$
