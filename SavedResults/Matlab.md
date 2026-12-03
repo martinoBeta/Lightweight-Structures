@@ -22,3 +22,7 @@ $
 $
 
 
+## Strain Energy
+Strain energy (Strain enrg SENE) $= 756.48 \,\text{Nmm}$
+
+

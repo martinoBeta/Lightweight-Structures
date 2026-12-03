@@ -42,15 +42,30 @@ Strain energy (Strain enrg SENE) $= 756.97 \,\text{Nmm}$
 
 
  **Normal**\
-![NormalStressAnsys](../Figures/AnsysNormalStress.png)
+![NormalStressAnsys](../Figures/AnsysNormalStressMid.png)
 
 **Shear Stress**
-![ShearStressAnsys](../Figures/AnsysShearStress.png)
-
+| | |
+| :---: | :---: |
+| ![ShearStressAnsys](../Figures/AnsysShearStressXZMid.png) | ![ShearStressAnsys](../Figures/AnsysShearStressYZMid.png) |
 
 **Graph**
-![NormalAndShearStressAnsys](../Figures/AnsysNormalAndShearStressGraph.png)
+![NormalAndShearStressAnsys](../Figures/AnsysNormalAndShearStressGraphMid.png)
 
+
+ postion z = 0:
+
+ **Normal**\
+![NormalStressAnsys](../Figures/AnsysNormalStressZero.png)
+
+**Shear Stress**
+
+| | |
+| :---: | :---: |
+| ![ShearStressAnsys](../Figures/AnsysShearStressXZZero.png) | ![ShearStressAnsys](../Figures/AnsysShearStressYZZero.png) |
+
+**Graph**
+![NormalAndShearStressAnsys](../Figures/AnsysNormalAndShearStressGraphZero.png)
 
 ## Warping
 Maximum warping (z) $ = 0.45 \,\text{mm}$
