@@ -74,10 +74,10 @@ Maximum warping (z) $ = 0.45 \,\text{mm}$
 | :---: | :---: |
 | ![warping](../Figures/AnsysUZ.png) | ![warping](../Figures/AnsysUZGraph.png) |
 
+Simulated warping is higher than the analytical solution. Since St venant only applies to pure torsion without boundary conditions
 
 ## Normal Stress at Max Warping
 From (0,h,0) to (0,h,L)
 ![NormaStresswarping](../Figures/greatestWarping0L.png)
 
-
- 
+The smaller the mesh the further the linear correct section gets pushed toward the Z = 0;

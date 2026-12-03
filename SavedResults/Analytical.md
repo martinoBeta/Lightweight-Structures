@@ -127,7 +127,7 @@ $
 Distribution:  
 | | |
 | :---: | :---: |
-| ![warping](../Images/NormalStressZero.png) | ![warping](../Images/NormalStressMid.png) |  
+| ![NormalStressZero](../Images/NormalStressZero.png) | ![NormalStressMid](../Images/NormalStressMid.png) |  
 
 **Shear Stress xz**  
 Maximum:  
@@ -156,8 +156,43 @@ $
 \tau =  \frac{S_y(-hs_2+s_2^2)}{2I_{xx}} -\frac{S_yht_sb}{2I_{xx}t_w}
 $  
 
-C-D
+C-D  
 $
 \tau = -\frac{S_yhs_3}{2I_{xx}} - -\frac{S_yhs_3}{2I_{xx}}
 $
 
+![ShearStressDistribution](../Images/ShearStressDistribution.png)
+
+
+
+
+
+10:
+ Comparative results:
+ Matlab: Accurate results regarding bending and twisting. Is limited in functionality since it is an "ad-hoc" solution for a c section beam - works by calculating a replacement twist moment by distance from force vector to shear centre - would not work if force in x direction is added. 
+
+ ANSYS: Accurate results if precation is used when meshing - otherwise the boundary condition create unreasonable result. A more general and usable solution as long as you are careful when interpreting the result.
+
+ Analytical:
+ The slowest solution and can be work intensive, but generally most correct. Easy to use as long as the right formula is used and the shape is simple and able to be approximated for a general universal solution (beam or the like). 
+
+11:
+Buckling load:
+Euler:
+One end fixed, one end free - l_e/l=2 =>
+P_cr=pi^2EI/(L*l_e/L)^2=
+pi^2*70,000*32000E-12/(1*2)^2=5.526978464610041e+03
+
+Combined buckling:
+One axis of symmetry, y_s=0 gives reduced form of combined buckling.
+P_cr(xx)=pi^2*E*i_xx/(L*l_eff/L)^2
+P_cr(yy)=pi^2*E*i_yy/(L*l_eff/L)^2
+P_cr(theta)=A/I_0(GJ+pi^2ET/(L*l_eff/L)^2) =>
+P_cr(xx)=5.526978464610041e+03
+P_cr(yy)=7.484392431467090e+02
+
+Pcr_theta=3.628464166372893e+04
+
+for det(P-Pcr(xx),-pxs;
+-Px_s, I0-(P-Pcr(theta))/A) = 0 =>
+P=5.442245801564230e+03
