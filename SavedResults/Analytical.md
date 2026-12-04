@@ -143,11 +143,13 @@ $\Gamma_R=\frac{e^2h^3t_w}{12}+h^2b(\frac{e^2}{2}-\frac{eb}{2}+\frac{b^2}{6})=13
 Critical loads:  
 $P_{cr(xx)}=\frac{\pi^2Ei_{xx}}{(Ll_e/L)^2} = 5530 \,\text{N}$   
 $P_{cr(yy)}=\frac{\pi^2Ei_{yy}}{(Ll_e/L)^2} = 7480 \,\text{N}$   
-$P_{cr(theta)}=\frac{A}{I_0}(GJ+\frac{\pi^2E\Gamma_R}{(Ll_e/L)^2}) = 3630\,\text{N}$  
+$P_{cr(\theta)}=\frac{A}{I_0}(GJ+\frac{\pi^2E\Gamma_R}{(Ll_e/L)^2}) = 3630\,\text{N}$  
 
- 
-for det(P-Pcr(xx),-pxs;
--Px_s, I0-(P-Pcr(theta))/A) = 0 =>  
+Determinant = 0 
+$\begin{vmatrix}
+P - P_{cr,xx} & -P x_s \\
+-P x_s & I_0 - \dfrac{P - P_{cr,\theta}}{A}
+\end{vmatrix} = 0 \implies$  
 $P_{cr} = 5440 \,\text{N}$
 
 Local Buckling: 

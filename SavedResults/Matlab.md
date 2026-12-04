@@ -20,3 +20,9 @@ $\varphi = -0.0497 \,\text{rad}$
 Strain energy (Strain enrg SENE) $= 756.48 \,\text{Nmm}$
 
 
+## 12. Buckling Loads
+Loads formode 1:  
+$F = 5527  \text{N}$
+   
+
+
