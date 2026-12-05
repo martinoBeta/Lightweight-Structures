@@ -1,4 +1,4 @@
-function [pb,ub]=buckle(Ks,Ksigmas,nnode,node_z)
+function [pb,ub,bucklingLoads,posTorsion]=buckle(Ks,Ksigmas,nnode,node_z)
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     % Solve beam buckling equation
     % File name: buckle.m
