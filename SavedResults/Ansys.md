@@ -22,7 +22,10 @@ $v = -16.07 \,\text{mm}$
 $\varphi = -0.0471 \,\text{rad}$
  
 ## Strain Energy
-Strain energy (Strain enrg SENE) $= 756.97 \,\text{Nmm}$
+Strain energy (Strain enrg SENE) $= 756.97 \text{Nmm}$
+
+## Work
+Force work $=0.5Sv = 0.8035\text{J}$
 
 
 ## Normal and shear stress
