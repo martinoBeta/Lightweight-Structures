@@ -69,3 +69,16 @@ From (0,h,0) to (0,h,L)
 ![NormaStresswarping](../Figures/greatestWarping0L.png)
 
 The smaller the mesh the further the linear correct section gets pushed toward the Z = 0;
+
+
+## Buckling
+### Length = 1L
+| Euler| Torsional|Local|
+| :---: | :---: |:---: |
+| ![Euler](../Figures/AnsysEulerL.png) | ![Torsional](../Figures/AnsysTorsionalL.png) | ![LOCAL](../Figures/AnsysLocalL.png) |
+
+
+### Length = 2L
+| Euler| Torsional|Local|
+| :---: | :---: |:---: |
+| ![Euler](../Figures/AnsysEuler2L.png) | ![Torsional](../Figures/AnsysTorsional2L.png) | ![LOCAL](../Figures/AnsysLocal2L.png) |

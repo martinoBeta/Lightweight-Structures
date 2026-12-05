@@ -87,3 +87,6 @@ codegen/
 # MATLAB Drive & Session Files
 .MATLABDriveTag
 octave-workspace
+Ansys/file.cdb
+Ansys/file.iges
+Ansys/min

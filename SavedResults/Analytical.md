@@ -133,7 +133,7 @@ $w_A = 0.0150\,\text{mm}$
 
 ## 11. Buckling load:
 **Euler**:  
-One end fixed, one end free $l_e/L=2:\\ P_{cr}=\pi^2EI/(Ll_e/L)^2 = 5530 \,\text{N}$
+One end fixed, one end free $l_e/L=2:\\ P_{cr}=\frac{\pi^2EI_{minimum}}{(Ll_e/L)^2}  = 748 \,\text{N}$
 
 **Combined buckling**:  
 One axis of symmetry, y_s=0 gives reduced form of combined buckling.  
