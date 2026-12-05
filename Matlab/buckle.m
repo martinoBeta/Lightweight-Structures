@@ -77,7 +77,7 @@ function [pb,ub]=buckle(Ks,Ksigmas,nnode,node_z)
     %% Plot buckling modes
 
     % Torsion
-    nPlotT = 2;      % number of maximum plotted buckling modes
+    nPlotT = 5;      % number of maximum plotted buckling modes
     nPlotT = min(nPlotT,length(posTorsion));
     figure("name","Buckling")            % twist (fi)
     tiledlayout(1,3)
@@ -127,7 +127,7 @@ function [pb,ub]=buckle(Ks,Ksigmas,nnode,node_z)
 
 
     %% Present the buckling loads
-    numberLoads = min(2,length(posBending));
+    numberLoads = min(5,length(posBending));
 
     fprintf("\nDisplaying %.f/%.f buckling loads for bending:\n",numberLoads,length(posBending))
     for i = 1:numberLoads
@@ -136,5 +136,15 @@ function [pb,ub]=buckle(Ks,Ksigmas,nnode,node_z)
 
     fprintf("\nDisplaying buckling load for torsion: \n");
     fprintf("F = %6.2f [N]\n",bucklingLoads(posTorsion(1)));
+
+    fprintf("\nDisplaying load for torsion/buckling: \n");
+    for i = 1:5
+       if any(i == posBending )
+            fprintf("m = %2.f , F = %6.2f [N], bending\n",i,bucklingLoads(i));
+       else
+            fprintf("m = %2.f , F = %6.2f [N], torsion\n",i,bucklingLoads(i));
+       end
+    end
+
 
 end

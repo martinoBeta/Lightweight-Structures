@@ -9,7 +9,7 @@ clear
 close all
 
 % Definitions and input data
-L=1.0;		% Length [m]
+L=1;		% Length [m]
 E=7E+10;	% Youngs modulus [N/m2]
 G=2.6923E+10;	% Shear modulus [N/m2]
 xcg=[0.0025,0];  % Center of gravity (cg) postion of the section xy plane [m]

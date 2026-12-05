@@ -21,11 +21,11 @@ tw=3        !Web thickness, mm
 tf=1        !Flange thickness, mm
 L=2000      !Beam length, mm
 S=-100      !Load, N
-number=10    !Number used in meshing
-X=30        !Concentration factor (x)
+number=4    !Number used in meshing
+X=10        !Concentration factor (x)
 Y=1         !Concentration factor (y)   
 P=1         !Buckling Load
-N = 20       !Buckling N
+N = 5       !Buckling N
 
 
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!

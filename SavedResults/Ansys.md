@@ -75,10 +75,19 @@ The smaller the mesh the further the linear correct section gets pushed toward t
 ### Length = 1L
 | Euler| Torsional|Local|
 | :---: | :---: |:---: |
-| ![Euler](../Figures/AnsysEulerL.png) | ![Torsional](../Figures/AnsysTorsionalL.png) | ![LOCAL](../Figures/AnsysLocalL.png) |
+| ![Euler](../Figures/AnsysEulerL.png) | ![Torsional](../Figures/AnsysTorsionalL.png) | ![LOCAL](../Figures/AnsysLocalLCrap.png) |
 
 
 ### Length = 2L
 | Euler| Torsional|Local|
 | :---: | :---: |:---: |
-| ![Euler](../Figures/AnsysEuler2L.png) | ![Torsional](../Figures/AnsysTorsional2L.png) | ![LOCAL](../Figures/AnsysLocal2L.png) |
+| ![Euler](../Figures/AnsysEuler2L.png) | ![Torsional](../Figures/AnsysTorsional2L.png) | ![LOCAL](../Figures/AnsysLocal2LCrap.png) |
+
+
+| ANSYS | 500 mm | 1000 mm | 2000 mm |
+| :--- | :---: | :---: | :---: |
+| **$P_{cr1}$ (mode)** | 3044 (E)| 764 (E) | 191 (E) |
+| **$P_{cr2}$ (mode)** | 17561 (C) | 5315 (C) | 1369 (E)|
+| **$P_{cr3}$ (mode)** | 20782 (P)  | 6818 (E) | 1716 (E)|
+| **$P_{cr4}$ (mode)** | 21794 (C)| 18571 (E/C) | 4749 (E) |
+| **$P_{cr5}$ (mode)** | 26200 (E)| 21313 (C/P) | 9251 (E)|
