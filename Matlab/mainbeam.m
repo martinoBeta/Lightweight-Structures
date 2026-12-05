@@ -9,7 +9,7 @@ clear
 close all
 
 % Definitions and input data
-L=2;		% Length [m]
+L=1;		% Length [m]
 E=7E+10;	% Youngs modulus [N/m2]
 G=2.6923E+10;	% Shear modulus [N/m2]
 xcg=[0.0025,0];  % Center of gravity (cg) postion of the section xy plane [m]
@@ -123,15 +123,15 @@ fprintf("Ordered Buckling \n\n")
 for i = 1:5
         if Isp(i) <= buckYY
                 if any(Isp(i) == posTorsionXX)
-                        fprintf("m = %2.f , F = %6.2f [N], Torsion YY\n",i,bucklingLoadsXX(Isp(i)));
+                        fprintf("m = %2.f , F = %6.2f [N], Torsion XX\n",i,bucklingLoadsXX(Isp(i)));
                 else
-                        fprintf("m = %2.f , F = %6.2f [N], Bending YY\n",i,bucklingLoadsXX(Isp(i)));
+                        fprintf("m = %2.f , F = %6.2f [N], Bending XX\n",i,bucklingLoadsXX(Isp(i)));
                 end
         else
                 if any(Isp(i) == posTorsionYY)
-                        fprintf("m = %2.f , F = %6.2f [N], Torsion XX\n",i,bucklingLoadsYY(Isp(i)-60));
+                        fprintf("m = %2.f , F = %6.2f [N], Torsion YY\n",i,bucklingLoadsYY(Isp(i)-60));
                 else
-                        fprintf("m = %2.f , F = %6.2f [N], Bending XX\n",i,bucklingLoadsYY(Isp(i)-60));
+                        fprintf("m = %2.f , F = %6.2f [N], Bending YY\n",i,bucklingLoadsYY(Isp(i)-60));
                 end     
         end
 end
