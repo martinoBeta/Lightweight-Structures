@@ -149,3 +149,15 @@ $P_{cr(theta)}=\frac{A}{I_0}(GJ+\frac{\pi^2E\Gamma_R}{(Ll_e/L)^2}) = 3630\,\text
 for det(P-Pcr(xx),-pxs;
 -Px_s, I0-(P-Pcr(theta))/A) = 0 =>  
 $P_{cr} = 5440 \,\text{N}$
+
+Local Buckling: 
+The local buckling is calculated using plate theory, viewing the beam as three separate plates. The web is approximated as having four simply supported ends, giving a K value of 3.6. The flanges is approximated as having three simply supported ends, and one free end - giving a K value of 0.385.  
+
+The buckling load is given by the relationship:
+ $K*E*(\frac{h}{b})^2$  
+ which gives the buckling value of:  
+ $min(\sigma_{cr,flange},\sigma_{cr,web})$
+
+ And a buckling load of:
+ $A=t_w*h + 2*t_f*b$  
+ $P=\sigma_cr \cdot A$
